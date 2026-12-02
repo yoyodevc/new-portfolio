@@ -1,0 +1,59 @@
+---
+title: Lot Selector
+summary: Browse a subdivision in 3D, pick a lot, preview a house on it, and send a reservation.
+role: Solo, practice project
+timeline: "October to November 2026"
+year: "2026"
+stack: [React 18, Vite, TypeScript, React Three Fiber, Zustand, Express, Prisma, MariaDB]
+links:
+  - label: Live preview (frontend only)
+    href: https://jfl-lot-selector.netlify.app/
+  - label: Code
+    href: https://github.com/yoyodevc/LotSelector
+screenshot:
+  src: /images/lot-selector/map.jpg
+  caption: "The public site map: a 3D terrain with every lot coloured by status. Demo data for a made-up subdivision, Sunrise Hills."
+order: 3
+---
+import Screenshot from '../../components/Screenshot.tsx';
+import Phones from '../../components/Phones.tsx';
+
+## Why I built it
+
+Practice for the basics of a management system: CRUD, roles and permissions, auth, file uploads and an audit log. The 3D lot map is what makes those basics worth looking at.
+
+## What I built
+
+A public 3D site on a terrain model generated in code. Click a lot and the camera flies to it, and the address becomes a shareable `?lot=` link. You can filter by status, price and area, search by lot number, place a house model on a lot, open a 3D viewer for a model, and send a reservation or an inquiry. There is also a list view of the same lots.
+
+Staff use an admin panel to manage lots (including drawing a lot's shape on a map), GLB house models, inquiries, several subdivisions, users and an audit log. Staff and admin roles have different permissions: staff can edit lots, change status, manage models and handle inquiries, and only admins can delete lots and models, manage projects and users, and read the audit log.
+
+The demo data is one made-up subdivision, Sunrise Hills, with 28 lots along a curving avenue and a cul-de-sac, a park, and two house models.
+
+<Screenshot figure="Fig. 1" src="/images/lot-selector/house.jpg" width={1920} height={1080} caption="A selected lot with a house placed on it. The camera flies to Lot A-01 and the address ends in ?lot=1. The side panel shows area, frontage, price, a monthly estimate and the house models for the lot, and Place on lot puts the Cottage on the plot." />
+
+<Screenshot figure="Fig. 2" src="/images/lot-selector/reserve.jpg" width={1920} height={1080} caption="The reservation form. A buyer picks Reserve this lot or Just ask a question and leaves a name, email, phone and message." />
+
+## On a phone
+
+The same page works on a phone. The filters collapse behind a button, the lot details open as a sheet from the bottom, and the map uses touch: one finger to orbit, two to pan and pinch to zoom.
+
+<Phones figure="Fig. 3" caption="The map on a 390 by 640 phone screen, and a selected lot with its details sheet. The phone frame is added around the screenshots." shots={[{ src: "/images/lot-selector/phone-map.png", alt: "Lot Selector map on a phone, showing coloured lots along a road with a search box and view buttons", width: 1080, height: 1740 }, { src: "/images/lot-selector/phone-lot.png", alt: "Lot Selector on a phone with Lot A-01 selected and a bottom sheet showing area, price and a Reserve this lot button", width: 1080, height: 1740 }]} />
+
+## Production details I practiced
+
+The README lists these as built in: helmet security headers and a content security policy, login and public-form rate limits, input validation, GLB uploads checked by file type and file signature, a server that refuses to start in production with a weak JWT secret, a health endpoint that returns 503 when the database is down, graceful shutdown, and request logging. Staff changes go to an audit log.
+
+## What the live preview is
+
+The live preview is a frontend-only demo, not the full stack. It is a separate branch of the repo where the API runs inside the browser, starting from a seed file, so the site can be hosted as static files with no server and no MySQL. Anything you do there, like sending a reservation, is saved in your own browser only. The Express API, Prisma and MariaDB version lives on the main branch and runs locally on XAMPP.
+
+## Limits
+
+- The lots, prices and house models are demo data for a made-up subdivision, so the project shows how the system works, not a real sales flow.
+- The live preview covers the public side. The server features (auth, uploads, rate limits) run only in the full version on `main`, which I run locally and have not deployed.
+- The schema has a `site_model_url` field for a custom site model, but the viewer does not use it yet. The terrain is generated in code.
+
+## Status
+
+Finished. The repo has a main branch, a static-demo branch used for the preview, and a `3d-redesign` branch that is not part of the live preview.
