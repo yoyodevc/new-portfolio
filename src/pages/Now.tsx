@@ -1,4 +1,3 @@
-import Light from '../components/Light.tsx';
 import Txt from '../components/Txt.tsx';
 
 // ---- Edit this list. Newest first. Keep each line short. ----
@@ -12,19 +11,14 @@ const items: { date: string; text: string }[] = [
 
 export default function Now() {
   return (
-    <div className="now">
-      <header>
-        <Light scene="now" className="band" />
-        <div className="wrap">
-          <h1>What I'm working on</h1>
-          <p>Updated <Txt text={updated} /></p>
-        </div>
-      </header>
-      <ol className="log wrap">
+    <div className="page wrap">
+      <h1>What I'm working on</h1>
+      <p className="when">Updated <Txt text={updated} /></p>
+      <ul className="rows">
         {items.map((i) => (
           <li key={i.date + i.text}><h2><Txt text={i.date} /></h2><p><Txt text={i.text} /></p></li>
         ))}
-      </ol>
+      </ul>
     </div>
   );
 }
